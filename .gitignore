@@ -7,6 +7,8 @@ __pycache__/
 /*.xlsx
 /EVALUATION.md
 /evaluation/
+# Local copy created by unpacking the delivery ZIP beside the archive
+/交付/体系文件核查/
 simulation-test/node_modules
 simulation-test/run-*/
 simulation-test/boundary-*/

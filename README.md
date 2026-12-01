@@ -11,6 +11,7 @@
 | [CHANGELOG.md](CHANGELOG.md) | 已做的修复、优化和历史测试发现 |
 | `check-records.py` | 实际执行文件核查的脚本 |
 | `stage-tests/` | 八个可单独运行的 pytest 测试文件 |
+| `integration-tests/` | 从实际核查命令验证整套流程的 12 条 pytest 用例 |
 | `simulation-test/` | 模拟清单、测试代码和使用说明 |
 
 不需要先理解所有代码。先运行一遍测试，再打开评估报告，即可了解目前已验证的行为。
@@ -36,6 +37,22 @@ python3 -m venv .venv
 也可以在已经安装依赖的环境中直接执行 `python3 -B evaluate.py`。指定其他 Python 时，使用 `CHECK_RECORDS_PYTHON=/完整路径/python ./run.sh test`。
 
 仓库自带模拟清单和文件目录生成器，八个 pytest 模块默认运行 **87 条用例**。若项目根目录另有 `体系文件结构-2026-11-20更新.xlsx`，清单读取阶段会增加 **3 条用例，共 90 条**，分别验证原表结构、在副本中注入非法程序编号、在副本中注入重复记录编号。每次执行 `./run.sh test` 都会在本地生成根目录的 `EVALUATION.md`，并将该轮报告、JSON 和日志保存到 `evaluation/run-*/`。
+
+## 在 Bash 中运行整套脚本的集成测试
+
+每个用例都有一份独立的模拟清单和待检查目录。pytest 启动真实核查命令，显示输入、预期、命令的标准输出和标准错误，再读取实际生成的报告核对结果。
+
+```bash
+./run.sh integration                                     # 运行全部 12 条
+./run.sh integration -m boundary                         # 只运行合法边界
+./run.sh integration -k IT-09                            # 单跑跨程序错放
+./run.sh integration integration-tests/test_03_business_errors.py
+.venv/bin/python -m pytest -vv -s integration-tests/test_02_boundary.py
+```
+
+2 条常规用例验证全量和定向查询。3 条合法边界用例验证全角编号、同一对象重复查询和报告重名。7 条错误数据用例分两种结果。清单重复、查询部分无效及目录口径异常会阻止生成报告。错放、重复或缺失的记录允许完成核查，三份报告应列出相应差异。退出码为 `0` 时仍需查看报告中的缺失、多余和异常数。
+
+终端末尾的 `RESULT_DIR` 指向本轮数据，每个 `IT-xx/` 都保存实际清单、目录、命令参数、标准输出、标准错误和逐例结果。需要指定位置时，加 `--integration-output /路径/新目录`。交付包内的两份 Word 文档与 `实测数据/` 放在一起，可按相同用例编号查找。
 
 ## 在 Bash 中用 pytest 按模块运行
 

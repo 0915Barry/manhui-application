@@ -1,0 +1,66 @@
+{
+  "id": "IT-02",
+  "title": "定向查询作业时排除程序级附件",
+  "kind": "正常",
+  "setup": "在 RD3 程序目录直属层加入「程序说明.txt」，查询 R&D03-C01。",
+  "args": [
+    "--xlsx",
+    "清单.xlsx",
+    "--disk",
+    "待检查文件",
+    "--out",
+    "报告/核查.xlsx",
+    "--query",
+    "R&D03-C01"
+  ],
+  "expected": {
+    "退出码": 0,
+    "新报告扩展名": [
+      ".json",
+      ".md",
+      ".xlsx"
+    ],
+    "标准错误含": [],
+    "输入保持原样": true,
+    "报告内容一致": true,
+    "对象编号": [
+      "Q-MH-B-RD3-C1"
+    ],
+    "汇总": {
+      "total": 1,
+      "complete": 1,
+      "counts": {
+        "extraFiles": 0
+      }
+    },
+    "多余路径": []
+  },
+  "actual": {
+    "退出码": 0,
+    "新报告扩展名": [
+      ".json",
+      ".md",
+      ".xlsx"
+    ],
+    "标准错误含": [],
+    "输入保持原样": true,
+    "汇总": {
+      "total": 1,
+      "complete": 1,
+      "counts": {
+        "extraFiles": 0
+      }
+    },
+    "对象编号": [
+      "Q-MH-B-RD3-C1"
+    ],
+    "多余路径": [],
+    "报告内容一致": true
+  },
+  "passed": true,
+  "new_files": [
+    "核查.json",
+    "核查.md",
+    "核查.xlsx"
+  ]
+}

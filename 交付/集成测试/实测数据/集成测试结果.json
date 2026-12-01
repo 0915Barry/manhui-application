@@ -1,0 +1,686 @@
+{
+  "started": "2026-12-01T16:14:15+08:00",
+  "finished": "2026-12-01T16:14:16+08:00",
+  "python": "3.13.7",
+  "pytest": "8.4.2",
+  "openpyxl": "3.1.5",
+  "platform": "Darwin",
+  "scriptSha256": "7648ef46179f44e16a1ae3a9766d908f13affad6e23dd9ccf5aca8cb159b72bd",
+  "cases": [
+    {
+      "id": "IT-01",
+      "title": "两个完整程序的全量核查",
+      "kind": "正常",
+      "setup": "保留模拟清单和 RD3、RD13 的全部 8 份文件，不指定查询条件。",
+      "args": [
+        "--xlsx",
+        "清单.xlsx",
+        "--disk",
+        "待检查文件",
+        "--out",
+        "报告/核查.xlsx"
+      ],
+      "expected": {
+        "退出码": 0,
+        "新报告扩展名": [
+          ".json",
+          ".md",
+          ".xlsx"
+        ],
+        "标准错误含": [],
+        "输入保持原样": true,
+        "报告内容一致": true,
+        "对象编号": [
+          "Q-MH-B-RD3",
+          "Q-MH-B-RD13"
+        ],
+        "汇总": {
+          "total": 2,
+          "complete": 2,
+          "missing": 0,
+          "extra": 0,
+          "anomaly": 0
+        }
+      },
+      "actual": {
+        "退出码": 0,
+        "新报告扩展名": [
+          ".json",
+          ".md",
+          ".xlsx"
+        ],
+        "标准错误含": [],
+        "输入保持原样": true,
+        "汇总": {
+          "total": 2,
+          "complete": 2,
+          "missing": 0,
+          "extra": 0,
+          "anomaly": 0
+        },
+        "对象编号": [
+          "Q-MH-B-RD3",
+          "Q-MH-B-RD13"
+        ],
+        "报告内容一致": true
+      },
+      "passed": true,
+      "new_files": [
+        "核查.json",
+        "核查.md",
+        "核查.xlsx"
+      ]
+    },
+    {
+      "id": "IT-02",
+      "title": "定向查询作业时排除程序级附件",
+      "kind": "正常",
+      "setup": "在 RD3 程序目录直属层加入「程序说明.txt」，查询 R&D03-C01。",
+      "args": [
+        "--xlsx",
+        "清单.xlsx",
+        "--disk",
+        "待检查文件",
+        "--out",
+        "报告/核查.xlsx",
+        "--query",
+        "R&D03-C01"
+      ],
+      "expected": {
+        "退出码": 0,
+        "新报告扩展名": [
+          ".json",
+          ".md",
+          ".xlsx"
+        ],
+        "标准错误含": [],
+        "输入保持原样": true,
+        "报告内容一致": true,
+        "对象编号": [
+          "Q-MH-B-RD3-C1"
+        ],
+        "汇总": {
+          "total": 1,
+          "complete": 1,
+          "counts": {
+            "extraFiles": 0
+          }
+        },
+        "多余路径": []
+      },
+      "actual": {
+        "退出码": 0,
+        "新报告扩展名": [
+          ".json",
+          ".md",
+          ".xlsx"
+        ],
+        "标准错误含": [],
+        "输入保持原样": true,
+        "汇总": {
+          "total": 1,
+          "complete": 1,
+          "counts": {
+            "extraFiles": 0
+          }
+        },
+        "对象编号": [
+          "Q-MH-B-RD3-C1"
+        ],
+        "多余路径": [],
+        "报告内容一致": true
+      },
+      "passed": true,
+      "new_files": [
+        "核查.json",
+        "核查.md",
+        "核查.xlsx"
+      ]
+    },
+    {
+      "id": "IT-03",
+      "title": "全角数字和长横线仍定位到指定作业",
+      "kind": "边界",
+      "setup": "查询「Ｒ＆Ｄ０３—Ｃ０１」，保留全角字符、前导零和长横线。",
+      "args": [
+        "--xlsx",
+        "清单.xlsx",
+        "--disk",
+        "待检查文件",
+        "--out",
+        "报告/核查.xlsx",
+        "--query",
+        "Ｒ＆Ｄ０３—Ｃ０１"
+      ],
+      "expected": {
+        "退出码": 0,
+        "新报告扩展名": [
+          ".json",
+          ".md",
+          ".xlsx"
+        ],
+        "标准错误含": [],
+        "输入保持原样": true,
+        "报告内容一致": true,
+        "对象编号": [
+          "Q-MH-B-RD3-C1"
+        ],
+        "汇总": {
+          "total": 1,
+          "complete": 1
+        }
+      },
+      "actual": {
+        "退出码": 0,
+        "新报告扩展名": [
+          ".json",
+          ".md",
+          ".xlsx"
+        ],
+        "标准错误含": [],
+        "输入保持原样": true,
+        "汇总": {
+          "total": 1,
+          "complete": 1
+        },
+        "对象编号": [
+          "Q-MH-B-RD3-C1"
+        ],
+        "报告内容一致": true
+      },
+      "passed": true,
+      "new_files": [
+        "核查.json",
+        "核查.md",
+        "核查.xlsx"
+      ]
+    },
+    {
+      "id": "IT-04",
+      "title": "同一程序的全编号和简称只核查一次",
+      "kind": "边界",
+      "setup": "同一次查询输入「Q-MH-B-RD3,R&D03」，两个编号指向同一个程序。",
+      "args": [
+        "--xlsx",
+        "清单.xlsx",
+        "--disk",
+        "待检查文件",
+        "--out",
+        "报告/核查.xlsx",
+        "--query",
+        "Q-MH-B-RD3,R&D03"
+      ],
+      "expected": {
+        "退出码": 0,
+        "新报告扩展名": [
+          ".json",
+          ".md",
+          ".xlsx"
+        ],
+        "标准错误含": [],
+        "输入保持原样": true,
+        "报告内容一致": true,
+        "对象编号": [
+          "Q-MH-B-RD3"
+        ],
+        "汇总": {
+          "total": 1,
+          "complete": 1
+        }
+      },
+      "actual": {
+        "退出码": 0,
+        "新报告扩展名": [
+          ".json",
+          ".md",
+          ".xlsx"
+        ],
+        "标准错误含": [],
+        "输入保持原样": true,
+        "汇总": {
+          "total": 1,
+          "complete": 1
+        },
+        "对象编号": [
+          "Q-MH-B-RD3"
+        ],
+        "报告内容一致": true
+      },
+      "passed": true,
+      "new_files": [
+        "核查.json",
+        "核查.md",
+        "核查.xlsx"
+      ]
+    },
+    {
+      "id": "IT-05",
+      "title": "同组报告连续遇到两次文件名冲突",
+      "kind": "边界",
+      "setup": "在报告目录预置「核查.md」和「核查-1.json」，指定输出「核查.xlsx」并运行全量核查。",
+      "args": [
+        "--xlsx",
+        "清单.xlsx",
+        "--disk",
+        "待检查文件",
+        "--out",
+        "报告/核查.xlsx"
+      ],
+      "expected": {
+        "退出码": 0,
+        "新报告扩展名": [
+          ".json",
+          ".md",
+          ".xlsx"
+        ],
+        "标准错误含": [],
+        "输入保持原样": true,
+        "报告内容一致": true,
+        "新报告文件名": [
+          "核查-2.json",
+          "核查-2.md",
+          "核查-2.xlsx"
+        ],
+        "原有输出保持原样": true,
+        "汇总": {
+          "total": 2,
+          "complete": 2
+        }
+      },
+      "actual": {
+        "退出码": 0,
+        "新报告扩展名": [
+          ".json",
+          ".md",
+          ".xlsx"
+        ],
+        "标准错误含": [],
+        "输入保持原样": true,
+        "原有输出保持原样": true,
+        "新报告文件名": [
+          "核查-2.json",
+          "核查-2.md",
+          "核查-2.xlsx"
+        ],
+        "汇总": {
+          "total": 2,
+          "complete": 2
+        },
+        "报告内容一致": true
+      },
+      "passed": true,
+      "new_files": [
+        "核查-2.json",
+        "核查-2.md",
+        "核查-2.xlsx"
+      ]
+    },
+    {
+      "id": "IT-06",
+      "title": "清单重复登记记录时阻断核查",
+      "kind": "错误",
+      "setup": "在模拟清单副本「研发部」工作表 O9 填「第二次登记」，P9 填 Q-MH-B-RD03-C01-D01，与第 6 行记录编号规范化后相同。两个程序目录均完整。",
+      "args": [
+        "--xlsx",
+        "清单.xlsx",
+        "--disk",
+        "待检查文件",
+        "--out",
+        "报告/核查.xlsx"
+      ],
+      "expected": {
+        "退出码": 1,
+        "新报告扩展名": [],
+        "标准错误含": [
+          "清单存在结构错误",
+          "记录编号重复",
+          "第 9 行"
+        ],
+        "输入保持原样": true
+      },
+      "actual": {
+        "退出码": 1,
+        "新报告扩展名": [],
+        "标准错误含": [
+          "清单存在结构错误",
+          "记录编号重复",
+          "第 9 行"
+        ],
+        "输入保持原样": true
+      },
+      "passed": true,
+      "new_files": []
+    },
+    {
+      "id": "IT-07",
+      "title": "一个查询条件无效时停止整批核查",
+      "kind": "错误",
+      "setup": "保留两个完整程序目录，同时查询存在的 R&D03 和不存在的 R&D99。",
+      "args": [
+        "--xlsx",
+        "清单.xlsx",
+        "--disk",
+        "待检查文件",
+        "--out",
+        "报告/核查.xlsx",
+        "--query",
+        "R&D03,R&D99"
+      ],
+      "expected": {
+        "退出码": 2,
+        "新报告扩展名": [],
+        "标准错误含": [
+          "查询条件未全部解析",
+          "R&D99"
+        ],
+        "输入保持原样": true
+      },
+      "actual": {
+        "退出码": 2,
+        "新报告扩展名": [],
+        "标准错误含": [
+          "查询条件未全部解析",
+          "R&D99"
+        ],
+        "输入保持原样": true
+      },
+      "passed": true,
+      "new_files": []
+    },
+    {
+      "id": "IT-08",
+      "title": "开启范围放行后仍拦截重复程序目录",
+      "kind": "错误",
+      "setup": "保留 RD3 原目录，额外建立同编号的「Q-MH-B-RD3 产品设计程序副本」目录，开启 --allow-scope-mismatch。",
+      "args": [
+        "--xlsx",
+        "清单.xlsx",
+        "--disk",
+        "待检查文件",
+        "--out",
+        "报告/核查.xlsx",
+        "--allow-scope-mismatch"
+      ],
+      "expected": {
+        "退出码": 3,
+        "新报告扩展名": [],
+        "标准错误含": [
+          "口径校验未通过",
+          "盘上重复",
+          "Q-MH-B-RD3"
+        ],
+        "输入保持原样": true
+      },
+      "actual": {
+        "退出码": 3,
+        "新报告扩展名": [],
+        "标准错误含": [
+          "口径校验未通过",
+          "盘上重复",
+          "Q-MH-B-RD3"
+        ],
+        "输入保持原样": true
+      },
+      "passed": true,
+      "new_files": []
+    },
+    {
+      "id": "IT-09",
+      "title": "记录跨程序错放产生一条缺失和一条多余",
+      "kind": "错误",
+      "setup": "把 RD3 程序直属的「Q-MH-B-RD3-D1 审批记录.csv」移到 RD13 程序直属层，全量核查。",
+      "args": [
+        "--xlsx",
+        "清单.xlsx",
+        "--disk",
+        "待检查文件",
+        "--out",
+        "报告/核查.xlsx"
+      ],
+      "expected": {
+        "退出码": 0,
+        "新报告扩展名": [
+          ".json",
+          ".md",
+          ".xlsx"
+        ],
+        "标准错误含": [],
+        "输入保持原样": true,
+        "报告内容一致": true,
+        "缺失编号": [
+          "Q-MH-B-RD3-D1"
+        ],
+        "多余路径": [
+          "Q-MH-B-RD13 样品管理程序/Q-MH-B-RD3-D1 审批记录.csv"
+        ],
+        "汇总": {
+          "total": 2,
+          "complete": 0,
+          "missing": 1,
+          "extra": 1,
+          "anomaly": 0,
+          "counts": {
+            "missingRecords": 1,
+            "extraFiles": 1
+          }
+        }
+      },
+      "actual": {
+        "退出码": 0,
+        "新报告扩展名": [
+          ".json",
+          ".md",
+          ".xlsx"
+        ],
+        "标准错误含": [],
+        "输入保持原样": true,
+        "汇总": {
+          "total": 2,
+          "complete": 0,
+          "missing": 1,
+          "extra": 1,
+          "anomaly": 0,
+          "counts": {
+            "missingRecords": 1,
+            "extraFiles": 1
+          }
+        },
+        "缺失编号": [
+          "Q-MH-B-RD3-D1"
+        ],
+        "多余路径": [
+          "Q-MH-B-RD13 样品管理程序/Q-MH-B-RD3-D1 审批记录.csv"
+        ],
+        "报告内容一致": true
+      },
+      "passed": true,
+      "new_files": [
+        "核查.json",
+        "核查.md",
+        "核查.xlsx"
+      ]
+    },
+    {
+      "id": "IT-10",
+      "title": "作业目录内的两份同编号正本被标为重复",
+      "kind": "错误",
+      "setup": "保留 RD3-C1 的检查记录，在同一作业目录复制一份，副本文件名仍含原记录编号。",
+      "args": [
+        "--xlsx",
+        "清单.xlsx",
+        "--disk",
+        "待检查文件",
+        "--out",
+        "报告/核查.xlsx"
+      ],
+      "expected": {
+        "退出码": 0,
+        "新报告扩展名": [
+          ".json",
+          ".md",
+          ".xlsx"
+        ],
+        "标准错误含": [],
+        "输入保持原样": true,
+        "报告内容一致": true,
+        "重复编号": [
+          "Q-MH-B-RD3-C1-D1"
+        ],
+        "异常类型": [
+          "record_duplicate"
+        ],
+        "汇总": {
+          "total": 2,
+          "complete": 1,
+          "missing": 0,
+          "extra": 0,
+          "anomaly": 1,
+          "counts": {
+            "anomalies": 1,
+            "duplicateCodes": 1
+          }
+        }
+      },
+      "actual": {
+        "退出码": 0,
+        "新报告扩展名": [
+          ".json",
+          ".md",
+          ".xlsx"
+        ],
+        "标准错误含": [],
+        "输入保持原样": true,
+        "汇总": {
+          "total": 2,
+          "complete": 1,
+          "missing": 0,
+          "extra": 0,
+          "anomaly": 1,
+          "counts": {
+            "anomalies": 1,
+            "duplicateCodes": 1
+          }
+        },
+        "重复编号": [
+          "Q-MH-B-RD3-C1-D1"
+        ],
+        "异常类型": [
+          "record_duplicate"
+        ],
+        "报告内容一致": true
+      },
+      "passed": true,
+      "new_files": [
+        "核查.json",
+        "核查.md",
+        "核查.xlsx"
+      ]
+    },
+    {
+      "id": "IT-11",
+      "title": "单条作业记录缺失时继续生成差异报告",
+      "kind": "错误",
+      "setup": "仅移除 RD3-C1 的「Q-MH-B-RD3-C1-D1 检查记录.csv」，保留该作业正文和另一程序全部文件。",
+      "args": [
+        "--xlsx",
+        "清单.xlsx",
+        "--disk",
+        "待检查文件",
+        "--out",
+        "报告/核查.xlsx"
+      ],
+      "expected": {
+        "退出码": 0,
+        "新报告扩展名": [
+          ".json",
+          ".md",
+          ".xlsx"
+        ],
+        "标准错误含": [],
+        "输入保持原样": true,
+        "报告内容一致": true,
+        "缺失编号": [
+          "Q-MH-B-RD3-C1-D1"
+        ],
+        "汇总": {
+          "total": 2,
+          "complete": 1,
+          "missing": 1,
+          "extra": 0,
+          "anomaly": 0,
+          "counts": {
+            "missingRecords": 1
+          }
+        }
+      },
+      "actual": {
+        "退出码": 0,
+        "新报告扩展名": [
+          ".json",
+          ".md",
+          ".xlsx"
+        ],
+        "标准错误含": [],
+        "输入保持原样": true,
+        "汇总": {
+          "total": 2,
+          "complete": 1,
+          "missing": 1,
+          "extra": 0,
+          "anomaly": 0,
+          "counts": {
+            "missingRecords": 1
+          }
+        },
+        "缺失编号": [
+          "Q-MH-B-RD3-C1-D1"
+        ],
+        "报告内容一致": true
+      },
+      "passed": true,
+      "new_files": [
+        "核查.json",
+        "核查.md",
+        "核查.xlsx"
+      ]
+    },
+    {
+      "id": "IT-12",
+      "title": "单查 RD3 时仍识别缺失的 RD13 程序目录",
+      "kind": "错误",
+      "setup": "模拟清单保留两个程序。仅从模拟盘移除整个 RD13 目录，查询仍然完整的 R&D03。",
+      "args": [
+        "--xlsx",
+        "清单.xlsx",
+        "--disk",
+        "待检查文件",
+        "--out",
+        "报告/核查.xlsx",
+        "--query",
+        "R&D03"
+      ],
+      "expected": {
+        "退出码": 3,
+        "新报告扩展名": [],
+        "标准错误含": [
+          "口径校验未通过",
+          "盘上缺",
+          "Q-MH-B-RD13"
+        ],
+        "输入保持原样": true
+      },
+      "actual": {
+        "退出码": 3,
+        "新报告扩展名": [],
+        "标准错误含": [
+          "口径校验未通过",
+          "盘上缺",
+          "Q-MH-B-RD13"
+        ],
+        "输入保持原样": true
+      },
+      "passed": true,
+      "new_files": []
+    }
+  ]
+}

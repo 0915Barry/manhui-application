@@ -1,0 +1,76 @@
+{
+  "id": "IT-09",
+  "title": "记录跨程序错放产生一条缺失和一条多余",
+  "kind": "错误",
+  "setup": "把 RD3 程序直属的「Q-MH-B-RD3-D1 审批记录.csv」移到 RD13 程序直属层，全量核查。",
+  "args": [
+    "--xlsx",
+    "清单.xlsx",
+    "--disk",
+    "待检查文件",
+    "--out",
+    "报告/核查.xlsx"
+  ],
+  "expected": {
+    "退出码": 0,
+    "新报告扩展名": [
+      ".json",
+      ".md",
+      ".xlsx"
+    ],
+    "标准错误含": [],
+    "输入保持原样": true,
+    "报告内容一致": true,
+    "缺失编号": [
+      "Q-MH-B-RD3-D1"
+    ],
+    "多余路径": [
+      "Q-MH-B-RD13 样品管理程序/Q-MH-B-RD3-D1 审批记录.csv"
+    ],
+    "汇总": {
+      "total": 2,
+      "complete": 0,
+      "missing": 1,
+      "extra": 1,
+      "anomaly": 0,
+      "counts": {
+        "missingRecords": 1,
+        "extraFiles": 1
+      }
+    }
+  },
+  "actual": {
+    "退出码": 0,
+    "新报告扩展名": [
+      ".json",
+      ".md",
+      ".xlsx"
+    ],
+    "标准错误含": [],
+    "输入保持原样": true,
+    "汇总": {
+      "total": 2,
+      "complete": 0,
+      "missing": 1,
+      "extra": 1,
+      "anomaly": 0,
+      "counts": {
+        "missingRecords": 1,
+        "extraFiles": 1
+      }
+    },
+    "缺失编号": [
+      "Q-MH-B-RD3-D1"
+    ],
+    "多余路径": [
+      "Q-MH-B-RD13 样品管理程序/Q-MH-B-RD3-D1 审批记录.csv"
+    ],
+    "报告内容一致": true
+  },
+  "passed": true,
+  "new_files": [
+    "核查.json",
+    "核查.md",
+    "核查.xlsx"
+  ]
+}

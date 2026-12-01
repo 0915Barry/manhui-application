@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-01T16:14:15.512017",
+    "query": "R&D03-C01",
+    "queryReason": "resolved",
+    "targets": [
+      {
+        "type": "job",
+        "code": "Q-MH-B-RD3-C1",
+        "name": "测试作业",
+        "row": 5,
+        "programCode": "Q-MH-B-RD3",
+        "programName": "产品设计程序",
+        "jobCode": "Q-MH-B-RD3-C1",
+        "jobName": "测试作业"
+      }
+    ],
+    "targetCount": 1,
+    "sourceXlsx": "/private/tmp/manhui-release-quLyUz/实测数据/IT-02/清单.xlsx",
+    "sheetName": "研发部",
+    "diskRoot": "/private/tmp/manhui-release-quLyUz/实测数据/IT-02/待检查文件",
+    "columnsRead": "B～Q",
+    "lastChecklistRow": 8,
+    "checklistStats": {
+      "programs": 2,
+      "jobs": 2,
+      "records": 4
+    },
+    "diskStats": {
+      "programFolders": 2,
+      "directories": 2,
+      "files": 9,
+      "ignoredFiles": 0,
+      "rootFiles": 0,
+      "readErrors": 0
+    },
+    "validation": {
+      "ok": true,
+      "blocking": [],
+      "warnings": [],
+      "checks": [
+        {
+          "name": "清单读取完整性",
+          "ok": true,
+          "detail": "程序 2、作业 2、记录 4"
+        },
+        {
+          "name": "根目录是目录",
+          "ok": true,
+          "detail": "/private/tmp/manhui-release-quLyUz/实测数据/IT-02/待检查文件"
+        },
+        {
+          "name": "根目录可读",
+          "ok": true,
+          "detail": "/private/tmp/manhui-release-quLyUz/实测数据/IT-02/待检查文件"
+        },
+        {
+          "name": "实盘读取完整性",
+          "ok": true,
+          "detail": "目录读取无错误"
+        },
+        {
+          "name": "目录层级",
+          "ok": true,
+          "detail": "2 个顶层程序目录"
+        },
+        {
+          "name": "程序编号集合",
+          "ok": true,
+          "detail": "清单 2 个、盘上 2 个，编号逐项一致"
+        },
+        {
+          "name": "查询范围",
+          "ok": true,
+          "detail": "1 个对象"
+        }
+      ],
+      "programSet": {
+        "expectedCount": 2,
+        "actualCount": 2,
+        "missingOnDisk": [],
+        "extraOnDisk": [],
+        "duplicateOnDisk": []
+      },
+      "diskStats": {
+        "programFolders": 2,
+        "directories": 2,
+        "files": 9,
+        "ignoredFiles": 0,
+        "rootFiles": 0,
+        "readErrors": 0
+      },
+      "checklistStats": {
+        "programs": 2,
+        "jobs": 2,
+        "records": 4
+      }
+    }
+  },
+  "summary": {
+    "total": 1,
+    "complete": 1,
+    "missing": 0,
+    "extra": 0,
+    "anomaly": 0,
+    "registeredComplete": 1,
+    "completeBasis": "齐全 = 无缺失记录、无多余文件、无异常项",
+    "counts": {
+      "missingRecords": 0,
+      "extraFiles": 0,
+      "anomalies": 0,
+      "duplicateCodes": 0,
+      "unregisteredDirectories": 0,
+      "bodyMissing": 0,
+      "jobMissing": 0
+    }
+  },
+  "perTarget": [
+    {
+      "type": "job",
+      "code": "Q-MH-B-RD3-C1",
+      "canonicalCode": "Q-MH-B-RD3-C1",
+      "name": "测试作业",
+      "row": 5,
+      "label": "Q-MH-B-RD3-C1 测试作业",
+      "programCode": "Q-MH-B-RD3",
+      "programName": "产品设计程序",
+      "jobCode": "Q-MH-B-RD3-C1",
+      "jobName": "测试作业",
+      "hasProgramFolder": true,
+      "hasJobFolder": true,
+      "programFolderPath": "Q-MH-B-RD3 产品设计程序",
+      "jobFolderPaths": [
+        "Q-MH-B-RD3 产品设计程序/Q-MH-B-RD3-C1 测试作业"
+      ],
+      "expected": {
+        "directRecords": 0,
+        "jobRecords": 1,
+        "jobs": 1
+      },
+      "counts": {
+        "missingRecords": 0,
+        "extraFiles": 0,
+        "anomalies": 0,
+        "duplicateCodes": 0,
+        "unregisteredDirectories": 0
+      },
+      "missingRecords": [],
+      "extraFiles": [],
+      "anomalies": [],
+      "duplicates": [],
+      "unregisteredDirs": [],
+      "status": "complete",
+      "statusText": "齐全",
+      "complete": true
+    }
+  ],
+  "rowMarks": [],
+  "missingRecords": [],
+  "extraFiles": [],
+  "anomalies": [],
+  "unregisteredDirs": [],
+  "duplicates": []
+}

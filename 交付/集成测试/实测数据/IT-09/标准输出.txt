@@ -1,0 +1,13 @@
+
+研发部体系文件齐全性核查完成。
+查询范围：（未指定，默认全部程序文件）
+汇总：总数 2 · 齐全 0 · 缺失 1 · 多余 1 · 异常 0
+明细：缺失记录 1 · 多余文件 1 · 异常项 0 · 未登记作业目录 0 · 重复编号 0
+缺失记录：
+- Q-MH-B-RD3-D1 审批记录（Excel 行 5；所属程序 Q-MH-B-RD3 产品设计程序）
+多余文件：
+- [多余记录] Q-MH-B-RD13 样品管理程序/Q-MH-B-RD3-D1 审批记录.csv
+
+XLSX：/private/tmp/manhui-release-quLyUz/实测数据/IT-09/报告/核查.xlsx
+Markdown：/private/tmp/manhui-release-quLyUz/实测数据/IT-09/报告/核查.md
+JSON：/private/tmp/manhui-release-quLyUz/实测数据/IT-09/报告/核查.json

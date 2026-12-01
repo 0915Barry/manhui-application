@@ -1,0 +1,307 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-01T16:14:16.339741",
+    "query": "（未指定，默认全部程序文件）",
+    "queryReason": "default_all_programs",
+    "targets": [
+      {
+        "type": "program",
+        "code": "Q-MH-B-RD3",
+        "name": "产品设计程序",
+        "row": 5,
+        "programCode": "Q-MH-B-RD3",
+        "programName": "产品设计程序",
+        "jobCode": null,
+        "jobName": ""
+      },
+      {
+        "type": "program",
+        "code": "Q-MH-B-RD13",
+        "name": "样品管理程序",
+        "row": 7,
+        "programCode": "Q-MH-B-RD13",
+        "programName": "样品管理程序",
+        "jobCode": null,
+        "jobName": ""
+      }
+    ],
+    "targetCount": 2,
+    "sourceXlsx": "/private/tmp/manhui-release-quLyUz/实测数据/IT-10/清单.xlsx",
+    "sheetName": "研发部",
+    "diskRoot": "/private/tmp/manhui-release-quLyUz/实测数据/IT-10/待检查文件",
+    "columnsRead": "B～Q",
+    "lastChecklistRow": 8,
+    "checklistStats": {
+      "programs": 2,
+      "jobs": 2,
+      "records": 4
+    },
+    "diskStats": {
+      "programFolders": 2,
+      "directories": 2,
+      "files": 9,
+      "ignoredFiles": 0,
+      "rootFiles": 0,
+      "readErrors": 0
+    },
+    "validation": {
+      "ok": true,
+      "blocking": [],
+      "warnings": [],
+      "checks": [
+        {
+          "name": "清单读取完整性",
+          "ok": true,
+          "detail": "程序 2、作业 2、记录 4"
+        },
+        {
+          "name": "根目录是目录",
+          "ok": true,
+          "detail": "/private/tmp/manhui-release-quLyUz/实测数据/IT-10/待检查文件"
+        },
+        {
+          "name": "根目录可读",
+          "ok": true,
+          "detail": "/private/tmp/manhui-release-quLyUz/实测数据/IT-10/待检查文件"
+        },
+        {
+          "name": "实盘读取完整性",
+          "ok": true,
+          "detail": "目录读取无错误"
+        },
+        {
+          "name": "目录层级",
+          "ok": true,
+          "detail": "2 个顶层程序目录"
+        },
+        {
+          "name": "程序编号集合",
+          "ok": true,
+          "detail": "清单 2 个、盘上 2 个，编号逐项一致"
+        },
+        {
+          "name": "查询范围",
+          "ok": true,
+          "detail": "2 个对象"
+        }
+      ],
+      "programSet": {
+        "expectedCount": 2,
+        "actualCount": 2,
+        "missingOnDisk": [],
+        "extraOnDisk": [],
+        "duplicateOnDisk": []
+      },
+      "diskStats": {
+        "programFolders": 2,
+        "directories": 2,
+        "files": 9,
+        "ignoredFiles": 0,
+        "rootFiles": 0,
+        "readErrors": 0
+      },
+      "checklistStats": {
+        "programs": 2,
+        "jobs": 2,
+        "records": 4
+      }
+    }
+  },
+  "summary": {
+    "total": 2,
+    "complete": 1,
+    "missing": 0,
+    "extra": 0,
+    "anomaly": 1,
+    "registeredComplete": 2,
+    "completeBasis": "齐全 = 无缺失记录、无多余文件、无异常项",
+    "counts": {
+      "missingRecords": 0,
+      "extraFiles": 0,
+      "anomalies": 1,
+      "duplicateCodes": 1,
+      "unregisteredDirectories": 0,
+      "bodyMissing": 0,
+      "jobMissing": 0
+    }
+  },
+  "perTarget": [
+    {
+      "type": "program",
+      "code": "Q-MH-B-RD3",
+      "canonicalCode": "Q-MH-B-RD3",
+      "name": "产品设计程序",
+      "row": 5,
+      "label": "Q-MH-B-RD3 产品设计程序",
+      "programCode": "Q-MH-B-RD3",
+      "programName": "产品设计程序",
+      "jobCode": null,
+      "jobName": "",
+      "hasProgramFolder": true,
+      "hasJobFolder": false,
+      "programFolderPath": "Q-MH-B-RD3 产品设计程序",
+      "jobFolderPaths": [],
+      "expected": {
+        "directRecords": 1,
+        "jobRecords": 1,
+        "jobs": 1
+      },
+      "counts": {
+        "missingRecords": 0,
+        "extraFiles": 0,
+        "anomalies": 1,
+        "duplicateCodes": 1,
+        "unregisteredDirectories": 0
+      },
+      "missingRecords": [],
+      "extraFiles": [],
+      "anomalies": [
+        {
+          "kind": "record_duplicate",
+          "type": "anomaly",
+          "code": "Q-MH-B-RD3-C1-D1",
+          "canonicalCode": "Q-MH-B-RD3-C1-D1",
+          "name": "检查记录",
+          "row": 6,
+          "ownerType": "job",
+          "programCode": "Q-MH-B-RD3",
+          "programName": "产品设计程序",
+          "jobCode": "Q-MH-B-RD3-C1",
+          "jobName": "测试作业",
+          "paths": [
+            "Q-MH-B-RD3 产品设计程序/Q-MH-B-RD3-C1 测试作业/Q-MH-B-RD3-C1-D1 检查记录 副本.csv",
+            "Q-MH-B-RD3 产品设计程序/Q-MH-B-RD3-C1 测试作业/Q-MH-B-RD3-C1-D1 检查记录.csv"
+          ],
+          "message": "同一编号存在 2 个正本文件。",
+          "markColumns": [
+            "O",
+            "P",
+            "Q"
+          ],
+          "markColor": "blue"
+        }
+      ],
+      "duplicates": [
+        {
+          "kind": "record_duplicate",
+          "code": "Q-MH-B-RD3-C1-D1",
+          "canonicalCode": "Q-MH-B-RD3-C1-D1",
+          "name": "检查记录",
+          "row": 6,
+          "paths": [
+            "Q-MH-B-RD3 产品设计程序/Q-MH-B-RD3-C1 测试作业/Q-MH-B-RD3-C1-D1 检查记录 副本.csv",
+            "Q-MH-B-RD3 产品设计程序/Q-MH-B-RD3-C1 测试作业/Q-MH-B-RD3-C1-D1 检查记录.csv"
+          ]
+        }
+      ],
+      "unregisteredDirs": [],
+      "status": "anomaly",
+      "statusText": "异常",
+      "complete": false
+    },
+    {
+      "type": "program",
+      "code": "Q-MH-B-RD13",
+      "canonicalCode": "Q-MH-B-RD13",
+      "name": "样品管理程序",
+      "row": 7,
+      "label": "Q-MH-B-RD13 样品管理程序",
+      "programCode": "Q-MH-B-RD13",
+      "programName": "样品管理程序",
+      "jobCode": null,
+      "jobName": "",
+      "hasProgramFolder": true,
+      "hasJobFolder": false,
+      "programFolderPath": "Q-MH-B-RD13 样品管理程序",
+      "jobFolderPaths": [],
+      "expected": {
+        "directRecords": 1,
+        "jobRecords": 1,
+        "jobs": 1
+      },
+      "counts": {
+        "missingRecords": 0,
+        "extraFiles": 0,
+        "anomalies": 0,
+        "duplicateCodes": 0,
+        "unregisteredDirectories": 0
+      },
+      "missingRecords": [],
+      "extraFiles": [],
+      "anomalies": [],
+      "duplicates": [],
+      "unregisteredDirs": [],
+      "status": "complete",
+      "statusText": "齐全",
+      "complete": true
+    }
+  ],
+  "rowMarks": [
+    {
+      "row": 6,
+      "columns": [
+        "O",
+        "P",
+        "Q"
+      ],
+      "color": "blue",
+      "reasons": [
+        "重复正本"
+      ],
+      "targetCode": "Q-MH-B-RD3",
+      "targetLabel": "Q-MH-B-RD3 产品设计程序",
+      "id": "M001",
+      "reason": "重复正本"
+    }
+  ],
+  "missingRecords": [],
+  "extraFiles": [],
+  "anomalies": [
+    {
+      "kind": "record_duplicate",
+      "type": "anomaly",
+      "code": "Q-MH-B-RD3-C1-D1",
+      "canonicalCode": "Q-MH-B-RD3-C1-D1",
+      "name": "检查记录",
+      "row": 6,
+      "ownerType": "job",
+      "programCode": "Q-MH-B-RD3",
+      "programName": "产品设计程序",
+      "jobCode": "Q-MH-B-RD3-C1",
+      "jobName": "测试作业",
+      "paths": [
+        "Q-MH-B-RD3 产品设计程序/Q-MH-B-RD3-C1 测试作业/Q-MH-B-RD3-C1-D1 检查记录 副本.csv",
+        "Q-MH-B-RD3 产品设计程序/Q-MH-B-RD3-C1 测试作业/Q-MH-B-RD3-C1-D1 检查记录.csv"
+      ],
+      "message": "同一编号存在 2 个正本文件。",
+      "markColumns": [
+        "O",
+        "P",
+        "Q"
+      ],
+      "markColor": "blue",
+      "targetCode": "Q-MH-B-RD3",
+      "targetLabel": "Q-MH-B-RD3 产品设计程序",
+      "programLabel": "Q-MH-B-RD3 产品设计程序",
+      "jobLabel": "Q-MH-B-RD3-C1 测试作业"
+    }
+  ],
+  "unregisteredDirs": [],
+  "duplicates": [
+    {
+      "kind": "record_duplicate",
+      "code": "Q-MH-B-RD3-C1-D1",
+      "canonicalCode": "Q-MH-B-RD3-C1-D1",
+      "name": "检查记录",
+      "row": 6,
+      "paths": [
+        "Q-MH-B-RD3 产品设计程序/Q-MH-B-RD3-C1 测试作业/Q-MH-B-RD3-C1-D1 检查记录 副本.csv",
+        "Q-MH-B-RD3 产品设计程序/Q-MH-B-RD3-C1 测试作业/Q-MH-B-RD3-C1-D1 检查记录.csv"
+      ],
+      "targetCode": "Q-MH-B-RD3",
+      "targetLabel": "Q-MH-B-RD3 产品设计程序",
+      "programLabel": "Q-MH-B-RD3 产品设计程序",
+      "jobLabel": "Q-MH-B-RD3-C1 测试作业"
+    }
+  ]
+}

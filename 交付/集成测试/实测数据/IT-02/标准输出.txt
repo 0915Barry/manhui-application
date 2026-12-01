@@ -1,0 +1,9 @@
+
+研发部体系文件齐全性核查完成。
+查询范围：R&D03-C01
+汇总：总数 1 · 齐全 1 · 缺失 0 · 多余 0 · 异常 0
+明细：缺失记录 0 · 多余文件 0 · 异常项 0 · 未登记作业目录 0 · 重复编号 0
+
+XLSX：/private/tmp/manhui-release-quLyUz/实测数据/IT-02/报告/核查.xlsx
+Markdown：/private/tmp/manhui-release-quLyUz/实测数据/IT-02/报告/核查.md
+JSON：/private/tmp/manhui-release-quLyUz/实测数据/IT-02/报告/核查.json

@@ -1,0 +1,11 @@
+
+研发部体系文件齐全性核查完成。
+查询范围：（未指定，默认全部程序文件）
+汇总：总数 2 · 齐全 1 · 缺失 0 · 多余 0 · 异常 1
+明细：缺失记录 0 · 多余文件 0 · 异常项 1 · 未登记作业目录 0 · 重复编号 1
+异常：
+- [记录重复] Q-MH-B-RD3-C1-D1 同一编号存在 2 个正本文件。
+
+XLSX：/private/tmp/manhui-release-quLyUz/实测数据/IT-10/报告/核查.xlsx
+Markdown：/private/tmp/manhui-release-quLyUz/实测数据/IT-10/报告/核查.md
+JSON：/private/tmp/manhui-release-quLyUz/实测数据/IT-10/报告/核查.json

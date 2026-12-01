@@ -1,0 +1,68 @@
+{
+  "id": "IT-11",
+  "title": "单条作业记录缺失时继续生成差异报告",
+  "kind": "错误",
+  "setup": "仅移除 RD3-C1 的「Q-MH-B-RD3-C1-D1 检查记录.csv」，保留该作业正文和另一程序全部文件。",
+  "args": [
+    "--xlsx",
+    "清单.xlsx",
+    "--disk",
+    "待检查文件",
+    "--out",
+    "报告/核查.xlsx"
+  ],
+  "expected": {
+    "退出码": 0,
+    "新报告扩展名": [
+      ".json",
+      ".md",
+      ".xlsx"
+    ],
+    "标准错误含": [],
+    "输入保持原样": true,
+    "报告内容一致": true,
+    "缺失编号": [
+      "Q-MH-B-RD3-C1-D1"
+    ],
+    "汇总": {
+      "total": 2,
+      "complete": 1,
+      "missing": 1,
+      "extra": 0,
+      "anomaly": 0,
+      "counts": {
+        "missingRecords": 1
+      }
+    }
+  },
+  "actual": {
+    "退出码": 0,
+    "新报告扩展名": [
+      ".json",
+      ".md",
+      ".xlsx"
+    ],
+    "标准错误含": [],
+    "输入保持原样": true,
+    "汇总": {
+      "total": 2,
+      "complete": 1,
+      "missing": 1,
+      "extra": 0,
+      "anomaly": 0,
+      "counts": {
+        "missingRecords": 1
+      }
+    },
+    "缺失编号": [
+      "Q-MH-B-RD3-C1-D1"
+    ],
+    "报告内容一致": true
+  },
+  "passed": true,
+  "new_files": [
+    "核查.json",
+    "核查.md",
+    "核查.xlsx"
+  ]
+}

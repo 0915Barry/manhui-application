@@ -1,0 +1,64 @@
+{
+  "id": "IT-01",
+  "title": "两个完整程序的全量核查",
+  "kind": "正常",
+  "setup": "保留模拟清单和 RD3、RD13 的全部 8 份文件，不指定查询条件。",
+  "args": [
+    "--xlsx",
+    "清单.xlsx",
+    "--disk",
+    "待检查文件",
+    "--out",
+    "报告/核查.xlsx"
+  ],
+  "expected": {
+    "退出码": 0,
+    "新报告扩展名": [
+      ".json",
+      ".md",
+      ".xlsx"
+    ],
+    "标准错误含": [],
+    "输入保持原样": true,
+    "报告内容一致": true,
+    "对象编号": [
+      "Q-MH-B-RD3",
+      "Q-MH-B-RD13"
+    ],
+    "汇总": {
+      "total": 2,
+      "complete": 2,
+      "missing": 0,
+      "extra": 0,
+      "anomaly": 0
+    }
+  },
+  "actual": {
+    "退出码": 0,
+    "新报告扩展名": [
+      ".json",
+      ".md",
+      ".xlsx"
+    ],
+    "标准错误含": [],
+    "输入保持原样": true,
+    "汇总": {
+      "total": 2,
+      "complete": 2,
+      "missing": 0,
+      "extra": 0,
+      "anomaly": 0
+    },
+    "对象编号": [
+      "Q-MH-B-RD3",
+      "Q-MH-B-RD13"
+    ],
+    "报告内容一致": true
+  },
+  "passed": true,
+  "new_files": [
+    "核查.json",
+    "核查.md",
+    "核查.xlsx"
+  ]
+}

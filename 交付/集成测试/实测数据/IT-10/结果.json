@@ -1,0 +1,76 @@
+{
+  "id": "IT-10",
+  "title": "作业目录内的两份同编号正本被标为重复",
+  "kind": "错误",
+  "setup": "保留 RD3-C1 的检查记录，在同一作业目录复制一份，副本文件名仍含原记录编号。",
+  "args": [
+    "--xlsx",
+    "清单.xlsx",
+    "--disk",
+    "待检查文件",
+    "--out",
+    "报告/核查.xlsx"
+  ],
+  "expected": {
+    "退出码": 0,
+    "新报告扩展名": [
+      ".json",
+      ".md",
+      ".xlsx"
+    ],
+    "标准错误含": [],
+    "输入保持原样": true,
+    "报告内容一致": true,
+    "重复编号": [
+      "Q-MH-B-RD3-C1-D1"
+    ],
+    "异常类型": [
+      "record_duplicate"
+    ],
+    "汇总": {
+      "total": 2,
+      "complete": 1,
+      "missing": 0,
+      "extra": 0,
+      "anomaly": 1,
+      "counts": {
+        "anomalies": 1,
+        "duplicateCodes": 1
+      }
+    }
+  },
+  "actual": {
+    "退出码": 0,
+    "新报告扩展名": [
+      ".json",
+      ".md",
+      ".xlsx"
+    ],
+    "标准错误含": [],
+    "输入保持原样": true,
+    "汇总": {
+      "total": 2,
+      "complete": 1,
+      "missing": 0,
+      "extra": 0,
+      "anomaly": 1,
+      "counts": {
+        "anomalies": 1,
+        "duplicateCodes": 1
+      }
+    },
+    "重复编号": [
+      "Q-MH-B-RD3-C1-D1"
+    ],
+    "异常类型": [
+      "record_duplicate"
+    ],
+    "报告内容一致": true
+  },
+  "passed": true,
+  "new_files": [
+    "核查.json",
+    "核查.md",
+    "核查.xlsx"
+  ]
+}

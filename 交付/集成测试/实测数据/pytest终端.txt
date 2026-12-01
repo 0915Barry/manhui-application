@@ -1,0 +1,221 @@
+============================= test session starts ==============================
+collecting ... collected 12 items
+
+integration-tests/test_01_normal.py::test_normal_flow[IT-01] 
+[正常] IT-01 两个完整程序的全量核查
+输入 保留模拟清单和 RD3、RD13 的全部 8 份文件，不指定查询条件。
+命令 python -B '/private/tmp/manhui-release-quLyUz/项目/check-records.py' --xlsx '清单.xlsx' --disk '待检查文件' --out '报告/核查.xlsx'
+预期 {"退出码": 0, "新报告扩展名": [".json", ".md", ".xlsx"], "标准错误含": [], "输入保持原样": true, "报告内容一致": true, "对象编号": ["Q-MH-B-RD3", "Q-MH-B-RD13"], "汇总": {"total": 2, "complete": 2, "missing": 0, "extra": 0, "anomaly": 0}}
+标准输出 
+研发部体系文件齐全性核查完成。
+查询范围：（未指定，默认全部程序文件）
+汇总：总数 2 · 齐全 2 · 缺失 0 · 多余 0 · 异常 0
+明细：缺失记录 0 · 多余文件 0 · 异常项 0 · 未登记作业目录 0 · 重复编号 0
+
+XLSX：/private/tmp/manhui-release-quLyUz/实测数据/IT-01/报告/核查.xlsx
+Markdown：/private/tmp/manhui-release-quLyUz/实测数据/IT-01/报告/核查.md
+JSON：/private/tmp/manhui-release-quLyUz/实测数据/IT-01/报告/核查.json
+标准错误 （空）
+实际 {"退出码": 0, "新报告扩展名": [".json", ".md", ".xlsx"], "标准错误含": [], "输入保持原样": true, "汇总": {"total": 2, "complete": 2, "missing": 0, "extra": 0, "anomaly": 0}, "对象编号": ["Q-MH-B-RD3", "Q-MH-B-RD13"], "报告内容一致": true}
+[通过] IT-01/结果.json
+PASSED
+integration-tests/test_01_normal.py::test_normal_flow[IT-02] 
+[正常] IT-02 定向查询作业时排除程序级附件
+输入 在 RD3 程序目录直属层加入「程序说明.txt」，查询 R&D03-C01。
+命令 python -B '/private/tmp/manhui-release-quLyUz/项目/check-records.py' --xlsx '清单.xlsx' --disk '待检查文件' --out '报告/核查.xlsx' --query 'R&D03-C01'
+预期 {"退出码": 0, "新报告扩展名": [".json", ".md", ".xlsx"], "标准错误含": [], "输入保持原样": true, "报告内容一致": true, "对象编号": ["Q-MH-B-RD3-C1"], "汇总": {"total": 1, "complete": 1, "counts": {"extraFiles": 0}}, "多余路径": []}
+标准输出 
+研发部体系文件齐全性核查完成。
+查询范围：R&D03-C01
+汇总：总数 1 · 齐全 1 · 缺失 0 · 多余 0 · 异常 0
+明细：缺失记录 0 · 多余文件 0 · 异常项 0 · 未登记作业目录 0 · 重复编号 0
+
+XLSX：/private/tmp/manhui-release-quLyUz/实测数据/IT-02/报告/核查.xlsx
+Markdown：/private/tmp/manhui-release-quLyUz/实测数据/IT-02/报告/核查.md
+JSON：/private/tmp/manhui-release-quLyUz/实测数据/IT-02/报告/核查.json
+标准错误 （空）
+实际 {"退出码": 0, "新报告扩展名": [".json", ".md", ".xlsx"], "标准错误含": [], "输入保持原样": true, "汇总": {"total": 1, "complete": 1, "counts": {"extraFiles": 0}}, "对象编号": ["Q-MH-B-RD3-C1"], "多余路径": [], "报告内容一致": true}
+[通过] IT-02/结果.json
+PASSED
+integration-tests/test_02_boundary.py::test_boundary_flow[IT-03] 
+[边界] IT-03 全角数字和长横线仍定位到指定作业
+输入 查询「Ｒ＆Ｄ０３—Ｃ０１」，保留全角字符、前导零和长横线。
+命令 python -B '/private/tmp/manhui-release-quLyUz/项目/check-records.py' --xlsx '清单.xlsx' --disk '待检查文件' --out '报告/核查.xlsx' --query 'Ｒ＆Ｄ０３—Ｃ０１'
+预期 {"退出码": 0, "新报告扩展名": [".json", ".md", ".xlsx"], "标准错误含": [], "输入保持原样": true, "报告内容一致": true, "对象编号": ["Q-MH-B-RD3-C1"], "汇总": {"total": 1, "complete": 1}}
+标准输出 
+研发部体系文件齐全性核查完成。
+查询范围：Ｒ＆Ｄ０３—Ｃ０１
+汇总：总数 1 · 齐全 1 · 缺失 0 · 多余 0 · 异常 0
+明细：缺失记录 0 · 多余文件 0 · 异常项 0 · 未登记作业目录 0 · 重复编号 0
+
+XLSX：/private/tmp/manhui-release-quLyUz/实测数据/IT-03/报告/核查.xlsx
+Markdown：/private/tmp/manhui-release-quLyUz/实测数据/IT-03/报告/核查.md
+JSON：/private/tmp/manhui-release-quLyUz/实测数据/IT-03/报告/核查.json
+标准错误 （空）
+实际 {"退出码": 0, "新报告扩展名": [".json", ".md", ".xlsx"], "标准错误含": [], "输入保持原样": true, "汇总": {"total": 1, "complete": 1}, "对象编号": ["Q-MH-B-RD3-C1"], "报告内容一致": true}
+[通过] IT-03/结果.json
+PASSED
+integration-tests/test_02_boundary.py::test_boundary_flow[IT-04] 
+[边界] IT-04 同一程序的全编号和简称只核查一次
+输入 同一次查询输入「Q-MH-B-RD3,R&D03」，两个编号指向同一个程序。
+命令 python -B '/private/tmp/manhui-release-quLyUz/项目/check-records.py' --xlsx '清单.xlsx' --disk '待检查文件' --out '报告/核查.xlsx' --query 'Q-MH-B-RD3,R&D03'
+预期 {"退出码": 0, "新报告扩展名": [".json", ".md", ".xlsx"], "标准错误含": [], "输入保持原样": true, "报告内容一致": true, "对象编号": ["Q-MH-B-RD3"], "汇总": {"total": 1, "complete": 1}}
+标准输出 
+研发部体系文件齐全性核查完成。
+查询范围：Q-MH-B-RD3,R&D03
+汇总：总数 1 · 齐全 1 · 缺失 0 · 多余 0 · 异常 0
+明细：缺失记录 0 · 多余文件 0 · 异常项 0 · 未登记作业目录 0 · 重复编号 0
+
+XLSX：/private/tmp/manhui-release-quLyUz/实测数据/IT-04/报告/核查.xlsx
+Markdown：/private/tmp/manhui-release-quLyUz/实测数据/IT-04/报告/核查.md
+JSON：/private/tmp/manhui-release-quLyUz/实测数据/IT-04/报告/核查.json
+标准错误 （空）
+实际 {"退出码": 0, "新报告扩展名": [".json", ".md", ".xlsx"], "标准错误含": [], "输入保持原样": true, "汇总": {"total": 1, "complete": 1}, "对象编号": ["Q-MH-B-RD3"], "报告内容一致": true}
+[通过] IT-04/结果.json
+PASSED
+integration-tests/test_02_boundary.py::test_boundary_flow[IT-05] 
+[边界] IT-05 同组报告连续遇到两次文件名冲突
+输入 在报告目录预置「核查.md」和「核查-1.json」，指定输出「核查.xlsx」并运行全量核查。
+命令 python -B '/private/tmp/manhui-release-quLyUz/项目/check-records.py' --xlsx '清单.xlsx' --disk '待检查文件' --out '报告/核查.xlsx'
+预期 {"退出码": 0, "新报告扩展名": [".json", ".md", ".xlsx"], "标准错误含": [], "输入保持原样": true, "报告内容一致": true, "新报告文件名": ["核查-2.json", "核查-2.md", "核查-2.xlsx"], "原有输出保持原样": true, "汇总": {"total": 2, "complete": 2}}
+标准输出 
+研发部体系文件齐全性核查完成。
+查询范围：（未指定，默认全部程序文件）
+汇总：总数 2 · 齐全 2 · 缺失 0 · 多余 0 · 异常 0
+明细：缺失记录 0 · 多余文件 0 · 异常项 0 · 未登记作业目录 0 · 重复编号 0
+
+XLSX：/private/tmp/manhui-release-quLyUz/实测数据/IT-05/报告/核查-2.xlsx
+Markdown：/private/tmp/manhui-release-quLyUz/实测数据/IT-05/报告/核查-2.md
+JSON：/private/tmp/manhui-release-quLyUz/实测数据/IT-05/报告/核查-2.json
+标准错误 （空）
+实际 {"退出码": 0, "新报告扩展名": [".json", ".md", ".xlsx"], "标准错误含": [], "输入保持原样": true, "原有输出保持原样": true, "新报告文件名": ["核查-2.json", "核查-2.md", "核查-2.xlsx"], "汇总": {"total": 2, "complete": 2}, "报告内容一致": true}
+[通过] IT-05/结果.json
+PASSED
+integration-tests/test_03_business_errors.py::test_business_error_flow[IT-06] 
+[错误] IT-06 清单重复登记记录时阻断核查
+输入 在模拟清单副本「研发部」工作表 O9 填「第二次登记」，P9 填 Q-MH-B-RD03-C01-D01，与第 6 行记录编号规范化后相同。两个程序目录均完整。
+命令 python -B '/private/tmp/manhui-release-quLyUz/项目/check-records.py' --xlsx '清单.xlsx' --disk '待检查文件' --out '报告/核查.xlsx'
+预期 {"退出码": 1, "新报告扩展名": [], "标准错误含": ["清单存在结构错误", "记录编号重复", "第 9 行"], "输入保持原样": true}
+标准输出 （空）
+标准错误 清单存在结构错误，已停止：
+- 记录编号重复：Q-MH-B-RD03-C01-D01（第 9 行）
+实际 {"退出码": 1, "新报告扩展名": [], "标准错误含": ["清单存在结构错误", "记录编号重复", "第 9 行"], "输入保持原样": true}
+[通过] IT-06/结果.json
+PASSED
+integration-tests/test_03_business_errors.py::test_business_error_flow[IT-07] 
+[错误] IT-07 一个查询条件无效时停止整批核查
+输入 保留两个完整程序目录，同时查询存在的 R&D03 和不存在的 R&D99。
+命令 python -B '/private/tmp/manhui-release-quLyUz/项目/check-records.py' --xlsx '清单.xlsx' --disk '待检查文件' --out '报告/核查.xlsx' --query 'R&D03,R&D99'
+预期 {"退出码": 2, "新报告扩展名": [], "标准错误含": ["查询条件未全部解析", "R&D99"], "输入保持原样": true}
+标准输出 （空）
+标准错误 查询条件未全部解析，未开始核查。请核对以下词条：
+- R&D99：简称编号在清单中不存在。
+
+用法：
+  python check-records.py --xlsx "<清单.xlsx>" --disk "<实盘根目录>"
+    [--query "<范围>"] [--out "<输出目录或.xlsx>"]
+    [--multi] [--verbose] [--allow-scope-mismatch] [--color auto|always|never]
+
+查询示例：
+  （不传 --query）                默认全部程序文件
+  --query "全部程序文件"
+  --query "全部作业文件"
+  --query "R&D03"
+  --query "R&D03-C02"
+  --query "R&D03,R&D13"
+  --query "产品设计 程序文件"
+
+说明：记录编号不作为查询入口；单对象名称命中多个时返回候选。
+实际 {"退出码": 2, "新报告扩展名": [], "标准错误含": ["查询条件未全部解析", "R&D99"], "输入保持原样": true}
+[通过] IT-07/结果.json
+PASSED
+integration-tests/test_03_business_errors.py::test_business_error_flow[IT-08] 
+[错误] IT-08 开启范围放行后仍拦截重复程序目录
+输入 保留 RD3 原目录，额外建立同编号的「Q-MH-B-RD3 产品设计程序副本」目录，开启 --allow-scope-mismatch。
+命令 python -B '/private/tmp/manhui-release-quLyUz/项目/check-records.py' --xlsx '清单.xlsx' --disk '待检查文件' --out '报告/核查.xlsx' --allow-scope-mismatch
+预期 {"退出码": 3, "新报告扩展名": [], "标准错误含": ["口径校验未通过", "盘上重复", "Q-MH-B-RD3"], "输入保持原样": true}
+标准输出 （空）
+标准错误 口径校验未通过，已停止生成报告：
+- 程序编号集合与清单不一致：盘上重复：Q-MH-B-RD3（Q-MH-B-RD3 产品设计程序 / Q-MH-B-RD3 产品设计程序副本）。 请确认实盘根目录是否选对、清单版本是否一致。
+  未通过项：程序编号集合 — 程序编号集合与清单不一致：盘上重复：Q-MH-B-RD3（Q-MH-B-RD3 产品设计程序 / Q-MH-B-RD3 产品设计程序副本）。
+实际 {"退出码": 3, "新报告扩展名": [], "标准错误含": ["口径校验未通过", "盘上重复", "Q-MH-B-RD3"], "输入保持原样": true}
+[通过] IT-08/结果.json
+PASSED
+integration-tests/test_03_business_errors.py::test_business_error_flow[IT-09] 
+[错误] IT-09 记录跨程序错放产生一条缺失和一条多余
+输入 把 RD3 程序直属的「Q-MH-B-RD3-D1 审批记录.csv」移到 RD13 程序直属层，全量核查。
+命令 python -B '/private/tmp/manhui-release-quLyUz/项目/check-records.py' --xlsx '清单.xlsx' --disk '待检查文件' --out '报告/核查.xlsx'
+预期 {"退出码": 0, "新报告扩展名": [".json", ".md", ".xlsx"], "标准错误含": [], "输入保持原样": true, "报告内容一致": true, "缺失编号": ["Q-MH-B-RD3-D1"], "多余路径": ["Q-MH-B-RD13 样品管理程序/Q-MH-B-RD3-D1 审批记录.csv"], "汇总": {"total": 2, "complete": 0, "missing": 1, "extra": 1, "anomaly": 0, "counts": {"missingRecords": 1, "extraFiles": 1}}}
+标准输出 
+研发部体系文件齐全性核查完成。
+查询范围：（未指定，默认全部程序文件）
+汇总：总数 2 · 齐全 0 · 缺失 1 · 多余 1 · 异常 0
+明细：缺失记录 1 · 多余文件 1 · 异常项 0 · 未登记作业目录 0 · 重复编号 0
+缺失记录：
+- Q-MH-B-RD3-D1 审批记录（Excel 行 5；所属程序 Q-MH-B-RD3 产品设计程序）
+多余文件：
+- [多余记录] Q-MH-B-RD13 样品管理程序/Q-MH-B-RD3-D1 审批记录.csv
+
+XLSX：/private/tmp/manhui-release-quLyUz/实测数据/IT-09/报告/核查.xlsx
+Markdown：/private/tmp/manhui-release-quLyUz/实测数据/IT-09/报告/核查.md
+JSON：/private/tmp/manhui-release-quLyUz/实测数据/IT-09/报告/核查.json
+标准错误 （空）
+实际 {"退出码": 0, "新报告扩展名": [".json", ".md", ".xlsx"], "标准错误含": [], "输入保持原样": true, "汇总": {"total": 2, "complete": 0, "missing": 1, "extra": 1, "anomaly": 0, "counts": {"missingRecords": 1, "extraFiles": 1}}, "缺失编号": ["Q-MH-B-RD3-D1"], "多余路径": ["Q-MH-B-RD13 样品管理程序/Q-MH-B-RD3-D1 审批记录.csv"], "报告内容一致": true}
+[通过] IT-09/结果.json
+PASSED
+integration-tests/test_03_business_errors.py::test_business_error_flow[IT-10] 
+[错误] IT-10 作业目录内的两份同编号正本被标为重复
+输入 保留 RD3-C1 的检查记录，在同一作业目录复制一份，副本文件名仍含原记录编号。
+命令 python -B '/private/tmp/manhui-release-quLyUz/项目/check-records.py' --xlsx '清单.xlsx' --disk '待检查文件' --out '报告/核查.xlsx'
+预期 {"退出码": 0, "新报告扩展名": [".json", ".md", ".xlsx"], "标准错误含": [], "输入保持原样": true, "报告内容一致": true, "重复编号": ["Q-MH-B-RD3-C1-D1"], "异常类型": ["record_duplicate"], "汇总": {"total": 2, "complete": 1, "missing": 0, "extra": 0, "anomaly": 1, "counts": {"anomalies": 1, "duplicateCodes": 1}}}
+标准输出 
+研发部体系文件齐全性核查完成。
+查询范围：（未指定，默认全部程序文件）
+汇总：总数 2 · 齐全 1 · 缺失 0 · 多余 0 · 异常 1
+明细：缺失记录 0 · 多余文件 0 · 异常项 1 · 未登记作业目录 0 · 重复编号 1
+异常：
+- [记录重复] Q-MH-B-RD3-C1-D1 同一编号存在 2 个正本文件。
+
+XLSX：/private/tmp/manhui-release-quLyUz/实测数据/IT-10/报告/核查.xlsx
+Markdown：/private/tmp/manhui-release-quLyUz/实测数据/IT-10/报告/核查.md
+JSON：/private/tmp/manhui-release-quLyUz/实测数据/IT-10/报告/核查.json
+标准错误 （空）
+实际 {"退出码": 0, "新报告扩展名": [".json", ".md", ".xlsx"], "标准错误含": [], "输入保持原样": true, "汇总": {"total": 2, "complete": 1, "missing": 0, "extra": 0, "anomaly": 1, "counts": {"anomalies": 1, "duplicateCodes": 1}}, "重复编号": ["Q-MH-B-RD3-C1-D1"], "异常类型": ["record_duplicate"], "报告内容一致": true}
+[通过] IT-10/结果.json
+PASSED
+integration-tests/test_03_business_errors.py::test_business_error_flow[IT-11] 
+[错误] IT-11 单条作业记录缺失时继续生成差异报告
+输入 仅移除 RD3-C1 的「Q-MH-B-RD3-C1-D1 检查记录.csv」，保留该作业正文和另一程序全部文件。
+命令 python -B '/private/tmp/manhui-release-quLyUz/项目/check-records.py' --xlsx '清单.xlsx' --disk '待检查文件' --out '报告/核查.xlsx'
+预期 {"退出码": 0, "新报告扩展名": [".json", ".md", ".xlsx"], "标准错误含": [], "输入保持原样": true, "报告内容一致": true, "缺失编号": ["Q-MH-B-RD3-C1-D1"], "汇总": {"total": 2, "complete": 1, "missing": 1, "extra": 0, "anomaly": 0, "counts": {"missingRecords": 1}}}
+标准输出 
+研发部体系文件齐全性核查完成。
+查询范围：（未指定，默认全部程序文件）
+汇总：总数 2 · 齐全 1 · 缺失 1 · 多余 0 · 异常 0
+明细：缺失记录 1 · 多余文件 0 · 异常项 0 · 未登记作业目录 0 · 重复编号 0
+缺失记录：
+- Q-MH-B-RD3-C1-D1 检查记录（Excel 行 6；所属程序 Q-MH-B-RD3 产品设计程序；所属作业 Q-MH-B-RD3-C1 测试作业）
+
+XLSX：/private/tmp/manhui-release-quLyUz/实测数据/IT-11/报告/核查.xlsx
+Markdown：/private/tmp/manhui-release-quLyUz/实测数据/IT-11/报告/核查.md
+JSON：/private/tmp/manhui-release-quLyUz/实测数据/IT-11/报告/核查.json
+标准错误 （空）
+实际 {"退出码": 0, "新报告扩展名": [".json", ".md", ".xlsx"], "标准错误含": [], "输入保持原样": true, "汇总": {"total": 2, "complete": 1, "missing": 1, "extra": 0, "anomaly": 0, "counts": {"missingRecords": 1}}, "缺失编号": ["Q-MH-B-RD3-C1-D1"], "报告内容一致": true}
+[通过] IT-11/结果.json
+PASSED
+integration-tests/test_03_business_errors.py::test_business_error_flow[IT-12] 
+[错误] IT-12 单查 RD3 时仍识别缺失的 RD13 程序目录
+输入 模拟清单保留两个程序。仅从模拟盘移除整个 RD13 目录，查询仍然完整的 R&D03。
+命令 python -B '/private/tmp/manhui-release-quLyUz/项目/check-records.py' --xlsx '清单.xlsx' --disk '待检查文件' --out '报告/核查.xlsx' --query 'R&D03'
+预期 {"退出码": 3, "新报告扩展名": [], "标准错误含": ["口径校验未通过", "盘上缺", "Q-MH-B-RD13"], "输入保持原样": true}
+标准输出 （空）
+标准错误 口径校验未通过，已停止生成报告：
+- 程序编号集合与清单不一致：盘上缺：Q-MH-B-RD13。 请确认实盘根目录是否选对、清单版本是否一致。
+  未通过项：程序编号集合 — 程序编号集合与清单不一致：盘上缺：Q-MH-B-RD13。
+实际 {"退出码": 3, "新报告扩展名": [], "标准错误含": ["口径校验未通过", "盘上缺", "Q-MH-B-RD13"], "输入保持原样": true}
+[通过] IT-12/结果.json
+PASSED
+RESULT_DIR /private/tmp/manhui-release-quLyUz/实测数据
+
+
+============================== 12 passed in 1.30s ==============================

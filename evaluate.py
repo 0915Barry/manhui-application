@@ -10,10 +10,12 @@ import math
 import os
 from pathlib import Path
 import platform
+import re
 import subprocess
 import sys
 import tempfile
 import time
+from xml.etree import ElementTree
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
@@ -77,6 +79,46 @@ def staged_stats(data):
     return stats
 
 
+def integration_stats(data, evidence_dir, junit_path):
+    """核对 pytest 的逐例记录、用例断言以及实际落盘证据。"""
+    rows = data['cases']
+    if not isinstance(rows, list) or not rows:
+        raise ValueError('没有集成测试用例结果')
+    try:
+        junit = ElementTree.parse(junit_path)
+    except ElementTree.ParseError as error:
+        raise ValueError(f'pytest 执行记录不完整：{error}') from error
+    executed = {}
+    for test in junit.iter('testcase'):
+        match = re.search(r'\[(IT-[0-9]+)\]$', test.get('name', ''))
+        if not match or match[1] in executed or test.find('skipped') is not None:
+            raise ValueError(f"存在未执行或不能唯一识别的集成用例：{test.get('name')}")
+        executed[match[1]] = test.find('failure') is None and test.find('error') is None
+    ids = [row['id'] for row in rows]
+    if len(ids) != len(executed) or set(ids) != set(executed):
+        raise ValueError('集成测试汇总未完整对应 pytest 逐例执行记录')
+    if {row['kind'] for row in rows} != {'正常', '边界', '错误'}:
+        raise ValueError('集成测试缺少正常、边界或业务错误用例')
+
+    failures = []
+    for row in rows:
+        case_dir = evidence_dir / row['id']
+        evidence = json.loads((case_dir / '结果.json').read_text(encoding='utf-8'))
+        if evidence != row:
+            raise ValueError(f"{row['id']} 单例文件与汇总不一致")
+        files = ['清单.xlsx', '标准输出.txt', '标准错误.txt', '输入清单.json', '命令参数.json']
+        files.extend(f"报告/{name}" for name in row['new_files'])
+        if not (case_dir / '待检查文件').is_dir() or any(not (case_dir / name).is_file() for name in files):
+            raise ValueError(f"{row['id']} 缺少实测输入、命令输出或报告")
+        if type(row['passed']) is not bool:
+            raise ValueError(f"{row['id']} 的通过状态无效")
+        if not (executed[row['id']] and row['passed'] and row['actual'] == row['expected']):
+            failures.append({'title': f"{row['id']} {row['title']}",
+                             'detail': {'expected': row['expected'], 'actual': row['actual']}})
+    return {'total': len(rows), 'passed': len(rows) - len(failures),
+            'failed': len(failures), 'failures': failures}
+
+
 def boundary_stats(rows):
     if not isinstance(rows,list) or not rows or any(not isinstance(row,dict) or row.get('status') not in ('通过','失败','观察') for row in rows):
         raise ValueError('边界结果为空或状态无效')
@@ -137,6 +179,11 @@ def render_report(report, base_dir=ROOT):
         log = f"[查看]({link(suite['log'],base_dir)})" if suite.get('log') else '—'
         lines.append(f"| {suite['name']} | {cell('total')} | {cell('passed')} | {cell('failed')} | {labels[suite['status']]} | {log} |")
     lines += ['', '各套件按其用例或检查组计数。分阶段用例和其他套件可能覆盖相同的业务场景。']
+    integration = next((suite for suite in report['suites'] if suite['name'] == '整套脚本集成测试'), None)
+    if integration and integration.get('evidence'):
+        lines += ['', '## 整套脚本集成测试', '',
+                  '每条用例均通过独立进程运行核查脚本，保存清单、模拟磁盘、命令输出和实际生成的报告。',
+                  f"[查看本轮集成测试的输入、预期与实际输出]({link(integration['evidence'],base_dir)})"]
     staged = next((suite for suite in report['suites'] if 'stages' in suite), None)
     if staged:
         evidence_path = Path(staged['evidence'])
@@ -213,6 +260,7 @@ def main(argv=None):
                      TESTS/'run-tests.py',TESTS/'test-regressions.py',TESTS/'test-boundaries.py',
                      TESTS/'check-optimization.py',TESTS/'test-evaluation.py',TESTS/'check-records.before-fix.py']
     tracked_files.extend(sorted((ROOT/'stage-tests').glob('*.py')))
+    tracked_files.extend(sorted((ROOT/'integration-tests').glob('*.py')))
     source = ROOT/'体系文件结构-2026-11-20更新.xlsx'
     if source.is_file():
         tracked_files.append(source)
@@ -256,6 +304,19 @@ def main(argv=None):
         read_evidence(staged,staged_dir/'分阶段结果.json',staged_stats)
     else:
         staged.update(status='error',error='分阶段测试未返回结果目录')
+    name = '整套脚本集成测试'
+    print(f'正在运行：{name}', flush=True)
+    integration_dir = run / '集成测试'
+    junit_path = run / 'integration-junit.xml'
+    # 全量评估应运行所有集成用例，独立运行时仍可通过 pytest 参数筛选。
+    integration_env = env.copy()
+    integration_env.pop('PYTEST_ADDOPTS', None)
+    command = [sys.executable, '-B', '-m', 'pytest', '-vv', '-s', 'integration-tests',
+               '--color=no', '--integration-output', str(integration_dir), '--junitxml', str(junit_path)]
+    integration = run_suite(name, command, run / 'integration.log', integration_env, args.timeout)
+    suites.append(integration)
+    read_evidence(integration, integration_dir / '集成测试结果.json',
+                  lambda data: integration_stats(data, integration_dir, junit_path))
     for suite in suites: suite.pop('stdout',None)
     unchanged = all(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==hashes[link(path)] for path in tracked_files)
     report = {'generatedAt':dt.datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(timespec='seconds'),

@@ -1,0 +1,18 @@
+查询条件未全部解析，未开始核查。请核对以下词条：
+- R&D99：简称编号在清单中不存在。
+
+用法：
+  python check-records.py --xlsx "<清单.xlsx>" --disk "<实盘根目录>"
+    [--query "<范围>"] [--out "<输出目录或.xlsx>"]
+    [--multi] [--verbose] [--allow-scope-mismatch] [--color auto|always|never]
+
+查询示例：
+  （不传 --query）                默认全部程序文件
+  --query "全部程序文件"
+  --query "全部作业文件"
+  --query "R&D03"
+  --query "R&D03-C02"
+  --query "R&D03,R&D13"
+  --query "产品设计 程序文件"
+
+说明：记录编号不作为查询入口；单对象名称命中多个时返回候选。
