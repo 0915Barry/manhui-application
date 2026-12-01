@@ -1,0 +1,43 @@
+这是 check-records.py 的模拟测试资料，所有名称和数据都是构造的。
+
+推荐入口（从项目根目录执行）：
+./run.sh test
+它会运行功能、回归、边界、优化一致性、评估工具自检和八个 pytest 阶段，并生成根目录 EVALUATION.md。
+环境安装与业务核查说明见根目录 README.md。
+
+在项目根目录使用已安装 requirements-test.txt 的 Python，可直接在 Bash 中运行单个模块并查看输入和输出。
+python3 -m pytest -vv -s stage-tests/test_02_checklist.py
+python3 -m pytest -vv -s stage-tests -m input_error
+也可执行 ./run.sh stage list 查看八个模块，再用 ./run.sh stage 02 运行清单读取模块。
+
+模拟清单.xlsx：2 个程序、2 个作业、4 条记录，列和工作表遵照被测脚本约定。
+最新测试目录.txt：最近一次测试结果所在目录。
+最新边界测试目录.txt：最近一次边界结果所在目录。
+这两个目录索引由本地测试生成。首次测试及修复后的历史结果见根目录 CHANGELOG.md。
+每个编号场景中，待检查文件/ 是输入，报告/ 是脚本实际生成的报告，运行日志.txt 是标准输出和错误。
+
+测试环境：Python 3.10+，openpyxl 3.1.5。依赖版本见根目录 requirements.txt。
+只重跑功能场景（使用已装依赖的 Python）：
+python3 -B simulation-test/run-tests.py
+请在项目根目录运行。重跑会新建 run-* 目录，保留以前的结果。
+
+完整评估优先使用 ./run.sh test，单独运行边界或性能检查前需先运行功能场景。
+
+完成功能测试后，可在项目根目录单独试跑本轮的“缺失记录”场景。
+scenario_dir="$(cat simulation-test/最新测试目录.txt)"
+./run.sh check --xlsx simulation-test/模拟清单.xlsx --disk "$scenario_dir/02-missing-record/待检查文件" --out "$scenario_dir/手动试跑报告"
+
+最新评估见根目录 EVALUATION.md，可查看功能场景、边界检查、pytest 阶段和业务规则观察。
+已修复首次测试中场景 21 的崩溃：重复程序目录现在正常提示路径并返回校验阻断码 3。
+同时修正缺失程序目录时的应有数量、深层目录父路径、Markdown 口径文案，以及同名 Markdown/JSON 报告防覆盖。文件按编号建立索引，减少反复遍历。
+check-records.before-fix.py 是修改前备份，可用于对照。
+模拟输入与清单在测试前后进行了哈希比对，均未被被测脚本修改。
+针对性回归测试（6 组，包含多个后缀子场景）：
+python3 -B simulation-test/test-regressions.py
+边界检查：
+python3 -B simulation-test/test-boundaries.py
+修改前后结果一致性与性能检查：
+python3 -B simulation-test/check-optimization.py
+18 场景故意将一个 DOCX 内容替换成普通文本，仍被判为齐全，验证了脚本不读取正文内容。
+模拟清单的表头必须在第 4 行，这是被测脚本固定格式。保留了这一格式，未应用普通表格的“第 4 行空白”排版规则。
+测试覆盖上述构造场景，不代表所有真实底表、权限问题和复杂文件夹结构均已验证。

@@ -1,0 +1,16 @@
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+.DS_Store
+# Business workbooks and locally generated evidence
+/*.xlsx
+/EVALUATION.md
+/evaluation/
+simulation-test/node_modules
+simulation-test/run-*/
+simulation-test/boundary-*/
+simulation-test/*.png
+simulation-test/*.inspect.ndjson
+simulation-test/最新*目录.txt
+simulation-test/手动试跑报告/
